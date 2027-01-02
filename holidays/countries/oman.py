@@ -43,10 +43,12 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
         * <https://en.wikipedia.org/wiki/Public_holidays_in_Oman>
         * [Independence](https://web.archive.org/web/20250211055127/https://omaninfo.om/pages/175/show/572)
         * [Weekend](https://web.archive.org/web/20250213121638/https://abnnews.com/the-sultanate-of-oman-changes-weekend-days-from-01-may-2013/)
+        * [Decree 27/2006](https://web.archive.org/web/20261222152653/https://decree.om/2006/rd20060027/)
         * [Decree 56/2020](https://web.archive.org/web/20240522150742/https://decree.om/2020/rd20200056/)
         * [Decree 88/2022](https://web.archive.org/web/20221207194900/https://decree.om/2022/rd20220088/)
         * [Decree 15/2025 (National day is moved)](https://web.archive.org/web/20250121132446/https://decree.om/2025/rd20250015/)
         * National Day:
+            * [2013](https://web.archive.org/web/20261222152648/https://gulfnews.com/amp/story/world/gulf/oman/two-day-national-day-holiday-in-oman-1.1254539)
             * [2014](https://web.archive.org/web/20261219173952/https://alwatan.om/details/39193)
             * [2015](https://web.archive.org/web/20261219174124/https://alroya.om/post/149337/إجازة-العيد-الوطني-الـ45-المجيد-يومي-2و3-ديسمبر-المقبل)
             * [2016](https://web.archive.org/web/20261219174048/https://alwatan.om/details/152691)
@@ -59,6 +61,9 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             * [2023](https://web.archive.org/web/20231119124812/https://timesofoman.com/article/138473-53rd-national-day-holidays-announced-in-oman)
             * [2024](https://web.archive.org/web/20241112225931/https://timesofoman.com/article/151930-holiday-declared-in-oman-for-national-day)
             * [2025](https://web.archive.org/web/20251215170354/https://timesofoman.com/article/164821-national-day-holidays-announced-in-oman-2)
+        * 2013:
+            * [Eid al-Fitr](https://web.archive.org/web/20261222152648/https://gulfnews.com/amp/story/world/gulf/oman/oman-to-celebrate-eid-on-friday-1.1218037)
+            * [Islamic New Year](https://web.archive.org/web/20131108062502id_/http://www.omannews.gov.om:80/ona/)
         * 2014:
             * [Prophet's Birthday](https://web.archive.org/web/20261219173857/https://alwatan.om/details/723)
             * [Isra' and Mi'raj](https://web.archive.org/web/20261219155508/https://alwatan.om/details/17600)
@@ -173,10 +178,11 @@ class Oman(HolidayBase, IslamicHolidays, StaticHolidays):
             # Renaissance Day.
             self._add_holiday(tr("يوم النهضة"), dates_obs.get(self._year, (JUL, 23)))
 
-        if self._year >= 2014:
+        if self._year >= 2013:
             # National Day.
             name = tr("يوم وطني")
             dates_obs = {
+                2013: (NOV, 27),
                 2014: (NOV, 26),
                 2015: (DEC, 2),
                 2016: (NOV, 23),
@@ -231,6 +237,7 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20240911084650/https://www.timeanddate.com/holidays/oman/muharram-new-year
     HIJRI_NEW_YEAR_DATES_CONFIRMED_YEARS = (2014, 2027)
     HIJRI_NEW_YEAR_DATES = {
+        2013: (NOV, 5),
         2015: (OCT, 15),
         2016: (OCT, 3),
         2017: (SEP, 24),
@@ -286,6 +293,7 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20241231191036/https://www.timeanddate.com/holidays/oman/eid-al-fitr
     EID_AL_FITR_DATES_CONFIRMED_YEARS = (2014, 2027)
     EID_AL_FITR_DATES = {
+        2013: (AUG, 9),
         2014: (JUL, 29),
         2015: (JUL, 18),
         2017: (JUN, 26),
@@ -298,6 +306,7 @@ class OmanIslamicHolidays(_CustomIslamicHolidays):
     # https://web.archive.org/web/20240814104839/https://www.timeanddate.com/holidays/oman/ramadan-begins
     RAMADAN_BEGINNING_DATES_CONFIRMED_YEARS = (2023, 2027)
     RAMADAN_BEGINNING_DATES = {
+        2013: (JUL, 10),
         2014: (JUN, 29),
         2016: (JUN, 7),
         2018: (MAY, 17),
@@ -313,6 +322,9 @@ class OmanStaticHolidays:
     """Oman special holidays.
 
     References:
+        * 2013:
+            * [Weekend transition](https://web.archive.org/web/20130516094558id_/http://www.omannews.gov.om:80/ona/newsDetails.jsp?newsID=166922)
+            * [Eid al-Fitr](https://web.archive.org/web/20261222152648/https://gulfnews.com/amp/story/world/gulf/oman/oman-to-celebrate-eid-on-friday-1.1218037)
         * 2014:
             * [Eid al-Adha](https://web.archive.org/web/20261219173830/https://alwatan.om/details/32861)
         * 2015:
@@ -359,6 +371,11 @@ class OmanStaticHolidays:
     official_mourning = tr("حداد رسمي")
 
     special_public_holidays = {
+        2013: (
+            # Public Holiday.
+            (MAY, 2, tr("عطلة رسمية")),
+            (AUG, 12, eid_al_fitr),
+        ),
         2014: (
             (OCT, 7, eid_al_adha),
             (OCT, 8, eid_al_adha),

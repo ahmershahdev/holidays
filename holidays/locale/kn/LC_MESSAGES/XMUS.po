@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.111\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2026-12-13 17:47+0500\n"
-"PO-Revision-Date: 2026-12-13 17:48+0500\n"
+"PO-Revision-Date: 2027-01-02 17:33+0500\n"
 "Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: kn\n"
@@ -26,6 +26,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingva 5.0.7\n"
 "X-Source-Language: ar\n"
+
+#. Eid al-Fitr.
+msgid "عيد الفطر"
+msgstr "ಈದ್ ಅಲ್-ಫಿತರ್"
 
 #. Market Closure.
 msgid "إغلاق السوق"

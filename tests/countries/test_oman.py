@@ -56,6 +56,8 @@ class TestOman(CommonCountryTests, TestCase):
         name = "يوم وطني"
         self.assertHolidayName(
             name,
+            "2013-11-27",
+            "2013-11-28",
             "2014-11-26",
             "2014-11-27",
             "2015-12-02",
@@ -87,13 +89,14 @@ class TestOman(CommonCountryTests, TestCase):
         )
         self.assertHolidayName(name, (f"{year}-11-20" for year in range(2028, self.end_year)))
         self.assertHolidayName(name, (f"{year}-11-21" for year in range(2028, self.end_year)))
-        self.assertHolidayNameCount(name, 2, range(2014, self.end_year))
-        self.assertNoHolidayName(name, range(self.start_year, 2014))
+        self.assertHolidayNameCount(name, 2, range(2013, self.end_year))
+        self.assertNoHolidayName(name, range(self.start_year, 2013))
 
     def test_islamic_new_year(self):
         name = "رأس السنة الهجرية"
         self.assertIslamicNoEstimatedHolidayName(
             name,
+            "2013-11-05",
             "2020-08-23",
             "2021-08-10",
             "2022-07-31",
@@ -103,7 +106,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2026-06-18",
             "2027-06-06",
         )
-        self.assertNoHolidayName(name, "2020-08-21", "2022-07-30")
+        self.assertNoHolidayName(name, "2013-11-04", "2020-08-21", "2022-07-30")
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_mawlid(self):
@@ -141,6 +144,12 @@ class TestOman(CommonCountryTests, TestCase):
         name = "عيد الفطر"
         self.assertIslamicNoEstimatedHolidayName(
             name,
+            "2013-08-07",
+            "2013-08-08",
+            "2013-08-09",
+            "2013-08-10",
+            "2013-08-11",
+            "2013-08-12",
             "2020-05-22",
             "2020-05-23",
             "2020-05-24",
@@ -181,6 +190,7 @@ class TestOman(CommonCountryTests, TestCase):
             "2027-03-11",
             "2027-03-12",
         )
+        self.assertNoHolidayName(name, "2013-08-06")
         self.assertIslamicNoEstimatedHolidayName(name, self.full_range)
 
     def test_eid_al_adha(self):
@@ -278,6 +288,9 @@ class TestOman(CommonCountryTests, TestCase):
         )
         self.assertHolidayNameCount(name, 3, 2015, 2023)
         self.assertHolidayNameCount(name, 6, 2020)
+
+    def test_special_holidays(self):
+        self.assertHolidayName("عطلة رسمية", "2013-05-02")
 
     def test_weekend(self):
         for dt in (

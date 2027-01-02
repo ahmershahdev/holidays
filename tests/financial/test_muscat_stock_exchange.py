@@ -26,16 +26,44 @@ class TestMuscatStockExchange(CommonFinancialTests, TestCase):
         self.assertIsNone(getattr(self.holidays, "country", None))
 
     def test_special_holidays(self):
+        self.assertHoliday(
+            "2013-01-24",
+            "2013-05-02",
+            "2013-08-07",
+            "2013-08-08",
+            "2013-08-11",
+            "2013-08-12",
+            "2013-11-05",
+            "2013-11-27",
+            "2013-11-28",
+        )
         self.assertHolidayName(
             "إغلاق السوق",
+            "2009-01-01",
+            "2009-12-17",
+            "2010-09-14",
+            "2011-07-21",
+            "2012-10-31",
             "2019-04-11",
             "2021-10-03",
             "2021-10-04",
             "2024-02-12",
         )
+        self.assertHolidayName("عيد الفطر", "2011-08-30", "2011-08-31", "2011-09-01", "2011-09-04")
+        self.assertNoHoliday(
+            "2009-07-23",
+            "2010-09-09",
+            "2011-08-29",
+            "2011-09-05",
+            "2012-10-25",
+            "2013-03-21",
+            "2013-11-07",
+        )
 
     def test_weekend_holidays_are_not_trading_days(self):
         self.assertNoHoliday(
+            "2013-08-09",
+            "2013-08-10",
             "2014-10-03",
             "2014-10-04",
             "2015-01-23",
